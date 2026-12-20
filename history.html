@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Review your past EcoSort AI waste scans, disposal instructions, and manage saved history." />
+  <title>History - EcoSort AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="EcoSort AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">EcoSort <span>AI</span></span>
+          <span class="brand-tagline">Smart Waste Vision</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scanner.html" class="nav-link">Scanner</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="history.html" class="nav-link active" aria-current="page">History</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+          <a href="scanner.html" class="btn btn-primary nav-cta">Scan Waste</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="history-page">
+    <div class="container">
+      <div class="history-header">
+        <div>
+          <span class="section-label">Saved Scans</span>
+          <h1 class="section-title">Scan History</h1>
+          <p class="section-subtitle">
+            Review previously classified waste items saved locally in your browser.
+          </p>
+        </div>
+
+        <div class="results-header-actions">
+          <a href="scanner.html" class="btn btn-primary">Scan New Item</a>
+          <button type="button" class="btn btn-danger-outline" id="clear-history-btn" disabled>
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Clear Confirmation -->
+      <div class="clear-confirm-bar" id="clear-confirm-bar" role="region" aria-label="Confirm clearing scan history" hidden>
+        <span>Are you sure you want to remove all saved scan history from this browser?</span>
+        <div class="clear-confirm-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-clear-btn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirm-clear-btn">Yes, Clear All</button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <section class="history-stats" id="history-stats" aria-label="Scan history summary">
+        <div class="stat-card">
+          <span class="stat-label">Total Scans</span>
+          <span class="stat-value mono" id="stat-total">0</span>
+        </div>
+        <div class="stat-card stat-recyclable">
+          <span class="stat-label">Recyclable</span>
+          <span class="stat-value mono" id="stat-recyclable">0</span>
+        </div>
+        <div class="stat-card stat-biodegradable">
+          <span class="stat-label">Biodegradable</span>
+          <span class="stat-value mono" id="stat-biodegradable">0</span>
+        </div>
+        <div class="stat-card stat-non-recyclable">
+          <span class="stat-label">Non-recyclable / Other</span>
+          <span class="stat-value mono" id="stat-other">0</span>
+        </div>
+      </section>
+
+      <!-- Category Filter Bar -->
+      <div class="history-filters" id="history-filters" role="group" aria-label="Filter history by category" hidden>
+        <button type="button" class="filter-pill is-active" data-filter="All">All</button>
+        <button type="button" class="filter-pill" data-filter="Recyclable">Recyclable</button>
+        <button type="button" class="filter-pill" data-filter="Biodegradable">Biodegradable</button>
+        <button type="button" class="filter-pill" data-filter="Non-recyclable">Non-recyclable</button>
+        <button type="button" class="filter-pill" data-filter="Uncertain">Uncertain</button>
+      </div>
+
+      <!-- Empty State -->
+      <section class="results-empty-card" id="history-empty" hidden>
+        <div class="drop-zone-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <h2 id="history-empty-title">No Scan History Yet</h2>
+        <p id="history-empty-desc">
+          Scan a waste photograph to start building your personal disposal log and recycling history.
+        </p>
+        <div class="results-empty-actions">
+          <a href="scanner.html" class="btn btn-primary btn-lg" id="history-scan-cta">Scan Waste</a>
+          <button type="button" class="btn btn-secondary btn-lg" id="reset-filter-btn" hidden>
+            Show All Scans
+          </button>
+        </div>
+      </section>
+
+      <!-- History Grid -->
+      <section class="history-grid" id="history-list" aria-label="Previous waste scans" hidden></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>&copy; <span id="current-year">2026</span> EcoSort AI. Built for a cleaner planet.</span>
+        <span>Supporting UN SDG 12: Responsible Consumption &amp; Production</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

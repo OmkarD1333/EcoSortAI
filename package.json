@@ -1,0 +1,9 @@
+{
+  "name": "ecosort-ai",
+  "version": "1.0.0",
+  "description": "EcoSort AI — Smart waste classification assistant powered by Gemini AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

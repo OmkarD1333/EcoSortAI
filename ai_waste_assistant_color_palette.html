@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Waste Assistant — Color Palette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #005235;
+      --on-primary: #FFFFFF;
+      --primary-container: #1B6B4A;
+      --on-primary-container: #9CE9BF;
+
+      --secondary: #2A6676;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #AFE9FB;
+      --on-secondary-container: #2F6A7A;
+
+      --tertiary: #763300;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #9B4500;
+      --on-tertiary-container: #FFCEB5;
+
+      --error: #BA1A1A;
+      --on-error: #FFFFFF;
+      --error-container: #FFDAD5;
+      --on-error-container: #930009;
+
+      --recyclable: #006399;
+      --on-recyclable: #FFFFFF;
+      --recyclable-container: #CDE5FF;
+      --on-recyclable-container: #001D32;
+
+      --compost: #3E6A00;
+      --on-compost: #FFFFFF;
+      --compost-container: #BBF37C;
+      --on-compost-container: #0F2000;
+
+      --landfill: #7A5900;
+      --on-landfill: #FFFFFF;
+      --landfill-container: #FFDEA3;
+      --on-landfill-container: #261900;
+
+      --surface: #F2FCF4;
+      --surface-dim: #D2DDD5;
+      --surface-container-lowest: #FFFFFF;
+      --surface-container-low: #ECF6EF;
+      --surface-container: #E6F0E9;
+      --surface-container-high: #E0EBE3;
+      --surface-container-highest: #DBE5DE;
+      --on-surface: #141D19;
+      --on-surface-variant: #3F4943;
+      --outline: #6F7A72;
+      --outline-variant: #BFC9C0;
+    }
+
+    [data-theme="dark"] {
+      --primary: #8AD6AE;
+      --on-primary: #003823;
+      --primary-container: #1B6B4A;
+      --on-primary-container: #9CE9BF;
+
+      --secondary: #96CFE1;
+      --on-secondary: #003641;
+      --secondary-container: #044E5D;
+      --on-secondary-container: #85BED0;
+
+      --tertiary: #FFB68E;
+      --on-tertiary: #532200;
+      --tertiary-container: #9B4500;
+      --on-tertiary-container: #FFCEB5;
+
+      --error: #FFB4AB;
+      --on-error: #690004;
+      --error-container: #930009;
+      --on-error-container: #FFDAD5;
+
+      --recyclable: #94CCFF;
+      --on-recyclable: #003352;
+      --recyclable-container: #004B74;
+      --on-recyclable-container: #CDE5FF;
+
+      --compost: #A0D663;
+      --on-compost: #1E3700;
+      --compost-container: #2E4F00;
+      --on-compost-container: #BBF37C;
+
+      --landfill: #F5BE48;
+      --on-landfill: #402D00;
+      --landfill-container: #5D4200;
+      --on-landfill-container: #FFDEA3;
+
+      --surface: #0C1511;
+      --surface-dim: #0C1511;
+      --surface-container-lowest: #07100C;
+      --surface-container-low: #141D19;
+      --surface-container: #18221D;
+      --surface-container-high: #232C27;
+      --surface-container-highest: #2D3732;
+      --on-surface: #DBE5DE;
+      --on-surface-variant: #BFC9C0;
+      --outline: #89938B;
+      --outline-variant: #3F4943;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      padding: 28px;
+      line-height: 1.45;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--on-surface-variant);
+      max-width: 600px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Core Semantic Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .role-card {
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .role-swatch-main {
+      padding: 18px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .role-swatch-main:hover {
+      opacity: 0.94;
+    }
+
+    .role-label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .role-hex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-top: 12px;
+      opacity: 0.92;
+    }
+
+    .role-swatch-container {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .role-usage {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      flex: 1;
+    }
+
+    /* Waste Classification Stream Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stream-card {
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stream-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stream-desc {
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Surfaces */
+    .surface-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .surface-chip {
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .surface-chip-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .surface-chip-hex {
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tonal Spreads */
+    .spread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .spread-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spread-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .spread-tones {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+    }
+
+    .tone-box {
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(128, 128, 128, 0.16);
+      transition: transform 0.12s ease;
+    }
+
+    .tone-box:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Mini Applied Preview */
+    .preview-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .preview-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scan-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .preview-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .preview-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .preview-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--recyclable-container);
+      color: var(--on-recyclable-container);
+    }
+
+    .preview-sub {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .preview-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-highest);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--on-surface);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="eyebrow">Color System · WCAG AA Verified</div>
+      <h1>AI Waste Classification &amp; Recycling Assistant</h1>
+      <p class="subtitle">
+        A botanical-mineral palette pairing deep emerald for eco-actions, slate-teal for AI vision overlays, and four distinct, contrast-safe waste stream accents. Click any swatch to copy its hex code.
+      </p>
+    </div>
+    <div class="controls">
+      <div class="theme-toggle" role="group" aria-label="Theme mode">
+        <button class="theme-btn active" data-mode="light">Light</button>
+        <button class="theme-btn" data-mode="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Brand & AI Roles -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Core Brand &amp; AI Interface Roles</span>
+      <span class="section-note">4.5:1+ contrast on all on-* pairs</span>
+    </div>
+    <div class="grid-3">
+      <div class="role-card">
+        <div class="role-swatch-main" style="background: var(--primary); color: var(--on-primary);" data-copy-var="--primary">
+          <span class="role-label">Primary · Eco Action</span>
+          <div class="role-hex-row mono">
+            <span class="hex-val" data-light="#005235" data-dark="#8AD6AE">#005235</span>
+            <span>on: <span class="hex-val" data-light="#FFFFFF" data-dark="#003823">#FFFFFF</span></span>
+          </div>
+        </div>
+        <div class="role-swatch-container" style="background: var(--primary-container); color: var(--on-primary-container);" data-copy-var="--primary-container">
+          <span>Primary Container</span>
+          <span class="mono hex-val" data-light="#1B6B4A" data-dark="#1B6B4A">#1B6B4A</span>
+        </div>
+        <div class="role-usage">
+          Primary scan CTA, log recycling confirmation, active navigation states, and diversion goal rings.
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-swatch-main" style="background: var(--secondary); color: var(--on-secondary);" data-copy-var="--secondary">
+          <span class="role-label">Secondary · AI Vision</span>
+          <div class="role-hex-row mono">
+            <span class="hex-val" data-light="#2A6676" data-dark="#96CFE1">#2A6676</span>
+            <span>on: <span class="hex-val" data-light="#FFFFFF" data-dark="#003641">#FFFFFF</span></span>
+          </div>
+        </div>
+        <div class="role-swatch-container" style="background: var(--secondary-container); color: var(--on-secondary-container);" data-copy-var="--secondary-container">
+          <span>Secondary Container</span>
+          <span class="mono hex-val" data-light="#AFE9FB" data-dark="#044E5D">#AFE9FB</span>
+        </div>
+        <div class="role-usage">
+          Camera viewfinder bounding boxes, AI confidence scores, material breakdown chips, and assistant tips.
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-swatch-main" style="background: var(--tertiary); color: var(--on-tertiary);" data-copy-var="--tertiary">
+          <span class="role-label">Tertiary · Impact &amp; Streaks</span>
+          <div class="role-hex-row mono">
+            <span class="hex-val" data-light="#763300" data-dark="#FFB68E">#763300</span>
+            <span>on: <span class="hex-val" data-light="#FFFFFF" data-dark="#532200">#FFFFFF</span></span>
+          </div>
+        </div>
+        <div class="role-swatch-container" style="background: var(--tertiary-container); color: var(--on-tertiary-container);" data-copy-var="--tertiary-container">
+          <span>Tertiary Container</span>
+          <span class="mono hex-val" data-light="#9B4500" data-dark="#9B4500">#9B4500</span>
+        </div>
+        <div class="role-usage">
+          Weekly recycling streaks, CO₂ saved milestones, and "rinse before recycling" prep reminders.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waste Stream Classification Accents -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Waste Stream Classification Accents</span>
+      <span class="section-note">Distinct hues for instant sorting recognition</span>
+    </div>
+    <div class="grid-4">
+      <div class="stream-card">
+        <div class="stream-pill" style="background: var(--recyclable); color: var(--on-recyclable);" data-copy-var="--recyclable">
+          <span>Recyclable</span>
+          <span class="mono hex-val" data-light="#006399" data-dark="#94CCFF">#006399</span>
+        </div>
+        <div class="stream-badge" style="background: var(--recyclable-container); color: var(--on-recyclable-container);" data-copy-var="--recyclable-container">
+          <span>Badge Fill</span>
+          <span class="mono hex-val" data-light="#CDE5FF" data-dark="#004B74">#CDE5FF</span>
+        </div>
+        <div class="stream-desc">PET plastics, aluminum cans, glass jars, clean cardboard.</div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-pill" style="background: var(--compost); color: var(--on-compost);" data-copy-var="--compost">
+          <span>Compost</span>
+          <span class="mono hex-val" data-light="#3E6A00" data-dark="#A0D663">#3E6A00</span>
+        </div>
+        <div class="stream-badge" style="background: var(--compost-container); color: var(--on-compost-container);" data-copy-var="--compost-container">
+          <span>Badge Fill</span>
+          <span class="mono hex-val" data-light="#BBF37C" data-dark="#2E4F00">#BBF37C</span>
+        </div>
+        <div class="stream-desc">Food scraps, coffee grounds, yard trimmings, soiled paper.</div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-pill" style="background: var(--error); color: var(--on-error);" data-copy-var="--error">
+          <span>Hazard / E-Waste</span>
+          <span class="mono hex-val" data-light="#BA1A1A" data-dark="#FFB4AB">#BA1A1A</span>
+        </div>
+        <div class="stream-badge" style="background: var(--error-container); color: var(--on-error-container);" data-copy-var="--error-container">
+          <span>Badge Fill</span>
+          <span class="mono hex-val" data-light="#FFDAD5" data-dark="#930009">#FFDAD5</span>
+        </div>
+        <div class="stream-desc">Lithium batteries, electronics, bulbs, paint &amp; chemicals.</div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-pill" style="background: var(--landfill); color: var(--on-landfill);" data-copy-var="--landfill">
+          <span>Landfill</span>
+          <span class="mono hex-val" data-light="#7A5900" data-dark="#F5BE48">#7A5900</span>
+        </div>
+        <div class="stream-badge" style="background: var(--landfill-container); color: var(--on-landfill-container);" data-copy-var="--landfill-container">
+          <span>Badge Fill</span>
+          <span class="mono hex-val" data-light="#FFDEA3" data-dark="#5D4200">#FFDEA3</span>
+        </div>
+        <div class="stream-desc">Multi-layer wrappers, styrofoam, contaminated items.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface Hierarchy -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Mineral Neutral Surfaces</span>
+      <span class="section-note">Subtle sage-tinted neutrals keep camera feeds crisp</span>
+    </div>
+    <div class="surface-strip">
+      <div class="surface-chip" style="background: var(--surface);" data-copy-var="--surface">
+        <span class="surface-chip-name">Surface / Canvas</span>
+        <span class="surface-chip-hex mono hex-val" data-light="#F2FCF4" data-dark="#0C1511">#F2FCF4</span>
+      </div>
+      <div class="surface-chip" style="background: var(--surface-container-lowest);" data-copy-var="--surface-container-lowest">
+        <span class="surface-chip-name">Container Lowest</span>
+        <span class="surface-chip-hex mono hex-val" data-light="#FFFFFF" data-dark="#07100C">#FFFFFF</span>
+      </div>
+      <div class="surface-chip" style="background: var(--surface-container-low);" data-copy-var="--surface-container-low">
+        <span class="surface-chip-name">Container Low</span>
+        <span class="surface-chip-hex mono hex-val" data-light="#ECF6EF" data-dark="#141D19">#ECF6EF</span>
+      </div>
+      <div class="surface-chip" style="background: var(--surface-container);" data-copy-var="--surface-container">
+        <span class="surface-chip-name">Container</span>
+        <span class="surface-chip-hex mono hex-val" data-light="#E6F0E9" data-dark="#18221D">#E6F0E9</span>
+      </div>
+      <div class="surface-chip" style="background: var(--surface-container-high);" data-copy-var="--surface-container-high">
+        <span class="surface-chip-name">Container High</span>
+        <span class="surface-chip-hex mono hex-val" data-light="#E0EBE3" data-dark="#232C27">#E0EBE3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tonal Spreads -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Tonal Spreads (10 – 95)</span>
+      <span class="section-note">For borders, hover states, and data visualization</span>
+    </div>
+    <div class="spread-list" id="spread-list"></div>
+  </div>
+
+  <!-- Live Applied Preview -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Applied UI Preview</span>
+      <span class="section-note">How the tokens pair in an AI scan result card</span>
+    </div>
+    <div class="preview-box">
+      <div class="preview-left">
+        <div class="scan-icon">98%</div>
+        <div>
+          <div class="preview-title-row">
+            <span class="preview-title">Clear PET Water Bottle (#1)</span>
+            <span class="preview-tag">Blue Bin · Recyclable</span>
+          </div>
+          <div class="preview-sub">AI Tip: Empty liquid and keep the cap twisted on before tossing.</div>
+        </div>
+      </div>
+      <div class="preview-actions">
+        <button class="btn-secondary">See Rules</button>
+        <button class="btn-primary">Log Item</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied #005235</div>
+
+  <script>
+    const spreads = [
+      {
+        name: 'Primary',
+        tones: [
+          ['10', '#002113', '#fff'], ['20', '#003823', '#fff'], ['30', '#005235', '#fff'],
+          ['40', '#1B6B4A', '#fff'], ['50', '#398562', '#fff'], ['60', '#549F7A', '#002113'],
+          ['70', '#6FBA93', '#002113'], ['80', '#8AD6AE', '#002113'], ['95', '#BFFFDA', '#002113']
+        ]
+      },
+      {
+        name: 'Secondary (AI)',
+        tones: [
+          ['10', '#001F27', '#fff'], ['20', '#003641', '#fff'], ['30', '#044E5D', '#fff'],
+          ['40', '#2A6676', '#fff'], ['50', '#457F8F', '#fff'], ['60', '#6099AA', '#001F27'],
+          ['70', '#7BB4C5', '#001F27'], ['80', '#96CFE1', '#001F27'], ['95', '#DAF5FF', '#001F27']
+        ]
+      },
+      {
+        name: 'Recyclable',
+        tones: [
+          ['10', '#001D32', '#fff'], ['20', '#003352', '#fff'], ['30', '#004B74', '#fff'],
+          ['40', '#006399', '#fff'], ['50', '#317CB3', '#fff'], ['60', '#5096CF', '#001D32'],
+          ['70', '#6CB1EB', '#001D32'], ['80', '#94CCFF', '#001D32'], ['95', '#E7F2FF', '#001D32']
+        ]
+      },
+      {
+        name: 'Compost',
+        tones: [
+          ['10', '#0F2000', '#fff'], ['20', '#1E3700', '#fff'], ['30', '#2E4F00', '#fff'],
+          ['40', '#3E6A00', '#fff'], ['50', '#548418', '#fff'], ['60', '#6D9F32', '#0F2000'],
+          ['70', '#86BA4B', '#0F2000'], ['80', '#A0D663', '#0F2000'], ['95', '#D2FF9D', '#0F2000']
+        ]
+      },
+      {
+        name: 'Neutral',
+        tones: [
+          ['10', '#141D19', '#fff'], ['20', '#29322E', '#fff'], ['30', '#3F4944', '#fff'],
+          ['40', '#57615B', '#fff'], ['50', '#6F7973', '#fff'], ['60', '#89938D', '#141D19'],
+          ['70', '#A3AEA7', '#141D19'], ['80', '#BFC9C2', '#141D19'], ['95', '#E9F3EC', '#141D19']
+        ]
+      }
+    ];
+
+    const spreadList = document.getElementById('spread-list');
+    spreads.forEach(group => {
+      const row = document.createElement('div');
+      row.className = 'spread-row';
+      row.innerHTML = `<div class="spread-name">${group.name}</div><div class="spread-tones"></div>`;
+      const tonesEl = row.querySelector('.spread-tones');
+      group.tones.forEach(([step, hex, textColor]) => {
+        const box = document.createElement('div');
+        box.className = 'tone-box mono';
+        box.style.background = hex;
+        box.style.color = textColor;
+        box.textContent = step;
+        box.title = `${group.name} ${step}: ${hex}`;
+        box.addEventListener('click', () => copyHex(hex));
+        tonesEl.appendChild(box);
+      });
+      spreadList.appendChild(row);
+    });
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    document.querySelectorAll('[data-copy-var]').forEach(el => {
+      el.addEventListener('click', () => {
+        const varName = el.getAttribute('data-copy-var');
+        const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+        copyHex(val);
+      });
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-mode');
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (mode === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        document.querySelectorAll('.hex-val').forEach(el => {
+          el.textContent = el.getAttribute(`data-${mode}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
