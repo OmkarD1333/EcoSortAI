@@ -1025,6 +1025,25 @@ main {
   color: var(--on-surface-variant);
 }
 
+.footer-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--on-surface);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-lowest);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.footer-github-link:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background-color: var(--surface-container);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
