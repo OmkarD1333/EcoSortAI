@@ -106,25 +106,31 @@
   }
 
   function extractImagePayload(imageEl, mimeType) {
+    const MAX_BASE64_CHARS = 2800000; // ~2.1 MB binary, stays well within Vercel's 4.5 MB limit
     const src = imageEl.src || '';
     const match = src.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-    if (match) {
+    if (match && match[2].length <= MAX_BASE64_CHARS) {
       return {
         mimeType: mimeType || match[1],
         imageBase64: match[2]
       };
     }
 
-    const fallbackType = mimeType === 'image/png' ? 'image/png' : 'image/jpeg';
+    const width = imageEl.naturalWidth || imageEl.width || 800;
+    const height = imageEl.naturalHeight || imageEl.height || 600;
+    const maxDimension = 1600;
+    const scale = Math.min(1, maxDimension / Math.max(width, height));
+
     const canvas = document.createElement('canvas');
-    canvas.width = imageEl.naturalWidth || imageEl.width;
-    canvas.height = imageEl.naturalHeight || imageEl.height;
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
     const ctx = canvas.getContext('2d');
-    ctx.drawImage(imageEl, 0, 0);
-    const dataUrl = canvas.toDataURL(fallbackType, 0.9);
+    ctx.drawImage(imageEl, 0, 0, canvas.width, canvas.height);
+
+    const compressedUrl = canvas.toDataURL('image/jpeg', 0.85);
     return {
-      mimeType: fallbackType,
-      imageBase64: dataUrl.split(',')[1]
+      mimeType: 'image/jpeg',
+      imageBase64: compressedUrl.split(',')[1]
     };
   }
 

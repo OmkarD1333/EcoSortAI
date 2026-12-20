@@ -50,15 +50,23 @@
 
 ```text
 EcoSortAI/
+├── api/
+│   ├── _lib/
+│   │   └── gemini.js                    # Shared Gemini Vision, Chat & validation helpers
+│   ├── analyze.js                       # Vercel Serverless Function: POST /api/analyze
+│   ├── chat.js                          # Vercel Serverless Function: POST /api/chat
+│   └── health.js                        # Vercel Serverless Function: GET /api/health
 ├── index.html                           # Responsive homepage (hero, categories, about, SDG 12, footer)
 ├── scanner.html                         # Image upload, drag-and-drop, camera capture & scan workflow
 ├── results.html                         # Structured Gemini classification, disposal steps & eco tips
 ├── history.html                         # Saved scan history, impact stats, filters & clear controls
 ├── ai_waste_assistant_color_palette.html # Botanical-mineral color system reference (light & dark)
-├── server.js                            # Zero-dependency Node.js static server & Gemini API proxy
+├── server.js                            # Zero-dependency Node.js local server (reuses api/*.js)
+├── vercel.json                          # Vercel configuration (static site + api/ serverless routes)
+├── .vercelignore                        # Excludes local-only server.js and .env files from Vercel deploys
 ├── package.json                         # Project metadata and npm start script
 ├── .env.example                         # Environment variable template (GEMINI_API_KEY, PORT, GEMINI_MODEL)
-├── .gitignore                           # Ignores .env, node_modules, logs, and OS artifacts
+├── .gitignore                           # Ignores .env, .vercel, node_modules, logs, and OS artifacts
 ├── README.md                            # Project documentation
 ├── css/
 │   └── style.css                        # Botanical-mineral design tokens and responsive styles
@@ -117,7 +125,20 @@ Open your browser and visit:
 http://localhost:3000
 ```
 
-> **Important:** Always access the app through the running server (`http://localhost:3000`) rather than opening `.html` files directly via `file://`, because the `/api/analyze` and `/api/chat` endpoints require the Node.js backend.
+> **Important:** Always access the app through the running server (`http://localhost:3000`) rather than opening `.html` files directly via `file://`, because the `/api/analyze` and `/api/chat` endpoints require the backend.
+
+---
+
+## Deploying to Vercel
+
+This repository is ready for Vercel out of the box using static root hosting plus Serverless Functions in `api/`.
+
+1. Push the repository to GitHub/GitLab/Bitbucket and import it into **Vercel**.
+2. Under **Framework Settings**, keep **Framework Preset** as **Other** (configured automatically by `vercel.json`), with **Build Command**, **Output Directory**, and **Install Command** left empty.
+3. Under **Project Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` = your Google AI Studio API key
+   - `GEMINI_MODEL` = `gemini-2.5-flash` *(optional)*
+4. Deploy. Vercel will serve all HTML/CSS/JS pages statically over HTTPS (enabling live mobile camera access) and run `/api/health`, `/api/analyze`, and `/api/chat` via `api/*.js`.
 
 ---
 
