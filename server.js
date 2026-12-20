@@ -99,7 +99,7 @@ function serveStaticFile(req, res, pathname) {
   });
 }
 
-const server = http.createServer((req, res) => {
+function requestHandler(req, res) {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
 
   if (url.pathname === '/api/health') {
@@ -120,7 +120,9 @@ const server = http.createServer((req, res) => {
 
   res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Method Not Allowed');
-});
+}
+
+const server = http.createServer(requestHandler);
 
 if (require.main === module) {
   server.listen(PORT, () => {
@@ -128,4 +130,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, normalizeClassification };
+requestHandler.server = server;
+requestHandler.normalizeClassification = normalizeClassification;
+module.exports = requestHandler;

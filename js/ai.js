@@ -235,6 +235,11 @@
 
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload?.ok) {
+        if (response.status === 404 && !payload?.error) {
+          throw new Error(
+            'API route /api/analyze returned 404. Locally, run `npm start` and open http://localhost:3000/scanner.html (not Live Server). On Vercel, push the latest files (api/ + server.js) and redeploy.'
+          );
+        }
         throw new Error(payload?.error || `Analysis failed (HTTP ${response.status}).`);
       }
 

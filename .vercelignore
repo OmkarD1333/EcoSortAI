@@ -1,7 +1,6 @@
 .env
 .env.*
 !.env.example
-server.js
 .DS_Store
 Thumbs.db
 *.log
