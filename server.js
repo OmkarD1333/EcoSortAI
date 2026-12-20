@@ -99,7 +99,7 @@ function serveStaticFile(req, res, pathname) {
   });
 }
 
-function requestHandler(req, res) {
+const server = http.createServer((req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
 
   if (url.pathname === '/api/health') {
@@ -120,16 +120,12 @@ function requestHandler(req, res) {
 
   res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Method Not Allowed');
-}
+});
 
-const server = http.createServer(requestHandler);
-
-if (require.main === module) {
+if (require.main === module || process.env.VERCEL) {
   server.listen(PORT, () => {
     console.log(`EcoSort AI server running at http://localhost:${PORT}`);
   });
 }
 
-requestHandler.server = server;
-requestHandler.normalizeClassification = normalizeClassification;
-module.exports = requestHandler;
+module.exports = { server, normalizeClassification };

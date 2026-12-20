@@ -4,3 +4,4 @@ node_modules/
 .env
 .vercel
 *.log
+ai_waste_assistant_color_palette.html

@@ -279,6 +279,11 @@
                 typingEl.remove();
 
                 if (!response.ok || !payload?.ok) {
+                    if (response.status === 404 && !payload?.error) {
+                        throw new Error(
+                            'API endpoint /api/chat not found (HTTP 404). Locally, run `npm start` and open http://localhost:3000. On Vercel, set Framework Preset to "Other" in Project Settings and redeploy.'
+                        );
+                    }
                     throw new Error(payload?.error || `Chat request failed (HTTP ${response.status}).`);
                 }
 

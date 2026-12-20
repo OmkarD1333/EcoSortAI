@@ -237,7 +237,7 @@
       if (!response.ok || !payload?.ok) {
         if (response.status === 404 && !payload?.error) {
           throw new Error(
-            'API route /api/analyze returned 404. Locally, run `npm start` and open http://localhost:3000/scanner.html (not Live Server). On Vercel, push the latest files (api/ + server.js) and redeploy.'
+            'API endpoint /api/analyze not found (HTTP 404). Locally, run `npm start` and open http://localhost:3000/scanner.html (not Live Server). On Vercel, set Framework Preset to "Other" in Project Settings and redeploy.'
           );
         }
         throw new Error(payload?.error || `Analysis failed (HTTP ${response.status}).`);
